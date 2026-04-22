@@ -5,6 +5,10 @@ TestSuite = {
   -- @desc - creates a new TestSuite object that handles all the tests
   -- @return {table} - returns the new TestSuite object
   new = function(self)
+    local ffi = require("ffi")
+    ffi.cdef[[
+      const char * SDL_GetCurrentVideoDriver(void);
+    ]]
     local test = {
 
       -- testsuite internals
@@ -26,6 +30,7 @@ TestSuite = {
       current_os = love._os,
       lua_version = tonumber(_VERSION:match("%d%.%d")),
       has_lua_jit = type(jit) == 'table',
+      video_driver = ffi.string(ffi.C.SDL_GetCurrentVideoDriver()),
 
       -- love modules to test
       audio = {},

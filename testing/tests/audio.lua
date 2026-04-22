@@ -37,14 +37,14 @@ love.test.audio.RecordingDevice = function(test)
 
   -- start recording for a short time
   local startrecording = device:start(32000, 4000, 16, 1)
-  test:waitFrames(10)
+  test:waitSeconds(0.1)
   test:assertTrue(startrecording, 'check recording started')
   test:assertTrue(device:isRecording(), 'check now recording')
   test:assertEquals(4000, device:getSampleRate(), 'check sample rate set')
   test:assertEquals(16, device:getBitDepth(), 'check bit depth set')
   test:assertEquals(1, device:getChannelCount(), 'check channel count set')
   local recording = device:stop()
-  test:waitFrames(10)
+  test:waitSeconds(0.1)
 
   -- after recording 
   test:assertFalse(device:isRecording(), 'check not recording')

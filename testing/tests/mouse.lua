@@ -137,6 +137,9 @@ end
 -- love.mouse.setPosition
 love.test.mouse.setPosition = function(test)
   love.mouse.setPosition(10, 10)
+  if love.test.video_driver == "wayland" then
+    return
+  end
   local x, y = love.mouse.getPosition()
   test:assertEquals(10, x, 'check x position')
   test:assertEquals(10, y, 'check y position')
@@ -170,6 +173,9 @@ end
 -- love.mouse.setX
 love.test.mouse.setX = function(test)
   love.mouse.setX(30)
+  if love.test.video_driver == "wayland" then
+    return
+  end
   local x = love.mouse.getX()
   test:assertEquals(30, x, 'check x pos')
   love.mouse.setX(10)
@@ -180,6 +186,9 @@ end
 -- love.mouse.setY
 love.test.mouse.setY = function(test)
   love.mouse.setY(12)
+  if love.test.video_driver == "wayland" then
+    return
+  end
   local y = love.mouse.getY()
   test:assertEquals(12, y, 'check x pos')
   love.mouse.setY(10)

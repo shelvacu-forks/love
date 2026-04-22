@@ -45,7 +45,7 @@ TestMethod = {
       delay = 0,
       delayed = false,
       store = {},
-      co = nil
+      co = nil,
     }
     setmetatable(test, self)
     self.__index = self

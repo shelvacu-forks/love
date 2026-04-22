@@ -107,6 +107,9 @@ end
 -- love.window.getPosition
 -- @NOTE anything we could check display index agaisn't in getPosition return?
 love.test.window.getPosition = function(test)
+  if love.test.video_driver == "wayland" then
+    return test:skipTest("get/setPosition does nothing on wayland")
+  end
   love.window.setPosition(100, 100, 1)
   local x, y, _ = love.window.getPosition()
   test:assertEquals(100, x, 'check position x')
@@ -189,6 +192,11 @@ love.test.window.isMinimized = function(test)
 
   -- check not minimized to start
   test:assertFalse(love.window.isMinimized(), 'check window not minimized')
+
+  if love.test.video_driver == "wayland" then
+    --skip the rest; wayland lets us minimize but does not let us un-minimize
+    return
+  end
   -- try to minimize
   love.window.minimize()
   test:waitFrames(10)
@@ -200,6 +208,9 @@ end
 
 -- love.window.isOccluded
 love.test.window.isOccluded = function(test)
+  if love.test.video_driver == "wayland" then
+    return test:skipTest("can't grab focus in wayland")
+  end
   love.window.focus()
   test:assertFalse(love.window.isOccluded(), 'check window not occluded')
 end
@@ -241,6 +252,9 @@ love.test.window.minimize = function(test)
   if GITHUB_RUNNER and test:isOS('Linux') then
     return test:skipTest("xvfb on Linux doesn't support window minimization")
   end
+  if love.test.video_driver == "wayland" then
+    return test:skipTest("wayland does not allow restore")
+  end
 
   test:assertFalse(love.window.isMinimized(), 'check window not minimized')
   -- check minimizing is set
@@ -262,6 +276,9 @@ end
 love.test.window.restore = function(test)
   if GITHUB_RUNNER and test:isOS('Linux') then
     return test:skipTest("xvfb on Linux doesn't support window minimization")
+  end
+  if love.test.video_driver == "wayland" then
+    return test:skipTest("wayland does not allow restore")
   end
 
   -- check minimized to start
@@ -332,6 +349,9 @@ end
 
 -- love.window.setPosition
 love.test.window.setPosition = function(test)
+  if love.test.video_driver == "wayland" then
+    return test:skipTest("get/setPosition does nothing on wayland")
+  end
   -- check position is returned
   love.window.setPosition(100, 100, 1)
   test:waitFrames(10)
